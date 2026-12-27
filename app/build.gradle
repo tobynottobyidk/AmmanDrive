@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.ammandrive.game'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.ammandrive.game'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        release {
+            storeFile file('release.p12'); storeType 'PKCS12'
+            storePassword 'ammandrive'; keyAlias 'game'; keyPassword 'ammandrive'
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.release; minifyEnabled false } }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
